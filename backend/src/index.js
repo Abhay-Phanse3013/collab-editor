@@ -11,8 +11,9 @@ const app = express();
 const PORT = process.env.PORT || 3001;
 
 // Middleware
+const clientUrl = (process.env.CLIENT_URL || 'http://localhost:3000').replace(/\/$/, '');
 app.use(cors({
-  origin: process.env.CLIENT_URL || 'http://localhost:3000',
+  origin: [clientUrl, 'http://localhost:3000', 'http://localhost:3001'],
   credentials: true,
 }));
 app.use(express.json({ limit: '10mb' }));
